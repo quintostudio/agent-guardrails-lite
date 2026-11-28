@@ -1,0 +1,23 @@
+{
+  "name": "agent-guardrails-lite",
+  "owner": {
+    "name": "Duy Lam",
+    "url": "https://github.com/duyplus2022"
+  },
+  "metadata": {
+    "description": "Free, offline, zero-dependency Python 3 stdlib agent guardrails (SKILL.md + JSON schemas + hard exit-code verification scripts) for Claude Code, Cursor, and Codex CLI.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "verify-live-state",
+      "source": "./skills/verify-live-state",
+      "description": "Stop AI agents from reporting fake 'Done!' by checking live disk paths, SHA-256 digests, commands, and HTTP responses before reporting."
+    },
+    {
+      "name": "skill-md-quick-check-lite",
+      "source": "./skills/skill-md-quick-check-lite",
+      "description": "Free offline static check for third-party SKILL.md files: catches hidden zero-width Unicode, curl|bash remote pipes, and prompt-injection override phrases before installation."
+    }
+  ]
+}

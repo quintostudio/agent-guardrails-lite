@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "task_id": "release-preflight-pass-demo",
+  "description": "Offline deterministic verification across 4 live checks on local artifact and Python runtime.",
+  "claims": [
+    {
+      "id": "CLM-01",
+      "type": "file_exists",
+      "description": "Live artifact file exists on disk",
+      "path": "examples/live_artifact.txt"
+    },
+    {
+      "id": "CLM-02",
+      "type": "file_sha256",
+      "description": "Live artifact matches exact SHA-256 checksum",
+      "path": "examples/live_artifact.txt",
+      "expected_sha256": "84c3df557c272af26a9f28f66bae87af08c39f03329dfac65e3c077abf12f8aa"
+    },
+    {
+      "id": "CLM-03",
+      "type": "file_contains",
+      "description": "Live artifact declares STATUS=LIVE_READY",
+      "path": "examples/live_artifact.txt",
+      "expected_substring": "STATUS=LIVE_READY"
+    },
+    {
+      "id": "CLM-04",
+      "type": "command_exit",
+      "description": "Python smoke command exits 0 and prints ok",
+      "command": "python -c \"print('ok')\"",
+      "expected_exit_code": 0,
+      "expected_stdout_contains": "ok",
+      "timeout_seconds": 5
+    }
+  ]
+}

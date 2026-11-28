@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agensi.io/schemas/verify-live-state/claim_manifest.schema.json",
+  "title": "Live State Claim Manifest",
+  "description": "Structured list of falsifiable live-state claims verified by verify_live_state.py before an AI agent may report completion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "description",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "file_exists",
+              "file_sha256",
+              "file_contains",
+              "command_exit",
+              "http_status"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "File path (relative to --base-dir or absolute) for file_* checks."
+          },
+          "expected_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$",
+            "description": "Expected 64-character hexadecimal SHA-256 digest for file_sha256."
+          },
+          "expected_substring": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact substring expected in file for file_contains."
+          },
+          "expected_regex": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional regex pattern expected in file for file_contains."
+          },
+          "command": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "Command string or argv list for command_exit."
+          },
+          "expected_exit_code": {
+            "type": "integer",
+            "default": 0,
+            "description": "Expected process return code for command_exit."
+          },
+          "expected_stdout_contains": {
+            "type": "string",
+            "description": "Optional substring expected in command stdout."
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Target HTTP/HTTPS URL for http_status."
+          },
+          "expected_status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599,
+            "default": 200,
+            "description": "Expected HTTP status code for http_status."
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Optional per-claim timeout override in seconds."
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "type": { "const": "file_exists" } } },
+            "then": { "required": ["path"] }
+          },
+          {
+            "if": { "properties": { "type": { "const": "file_sha256" } } },
+            "then": { "required": ["path", "expected_sha256"] }
+          },
+          {
+            "if": { "properties": { "type": { "const": "file_contains" } } },
+            "then": {
+              "required": ["path"],
+              "anyOf": [
+                { "required": ["expected_substring"] },
+                { "required": ["expected_regex"] }
+              ]
+            }
+          },
+          {
+            "if": { "properties": { "type": { "const": "command_exit" } } },
+            "then": { "required": ["command"] }
+          },
+          {
+            "if": { "properties": { "type": { "const": "http_status" } } },
+            "then": { "required": ["url", "expected_status"] }
+          }
+        ]
+      }
+    }
+  }
+}

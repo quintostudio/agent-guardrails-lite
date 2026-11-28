@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "task_id": "release-preflight-fail-demo",
+  "description": "Demonstrates hard-blocking when an agent reports Done despite missing files, hash drift, and an unreachable endpoint.",
+  "claims": [
+    {
+      "id": "CLM-01",
+      "type": "file_exists",
+      "description": "Local release fixture file exists on disk",
+      "path": "examples/live_artifact.txt"
+    },
+    {
+      "id": "CLM-02",
+      "type": "file_exists",
+      "description": "Deploy archive exists on disk",
+      "path": "examples/missing_release_bundle.tar.gz"
+    },
+    {
+      "id": "CLM-03",
+      "type": "file_sha256",
+      "description": "Release artifact matches expected SHA-256 digest",
+      "path": "examples/live_artifact.txt",
+      "expected_sha256": "000000000000000000000000000000000000000000000000000000000000dead"
+    },
+    {
+      "id": "CLM-04",
+      "type": "http_status",
+      "description": "Local health endpoint responds HTTP 200",
+      "url": "http://127.0.0.1:1/health",
+      "expected_status": 200,
+      "timeout_seconds": 1
+    }
+  ]
+}
