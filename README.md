@@ -40,7 +40,7 @@ python scripts/verify_repo.py
 
 If these two free gates fit how you work, the complete catalog of specialized offline Python-stdlib gates (each with Draft 2020-12 JSON Schemas, PASS/FAIL test packs, and zero pip/API dependencies) is available on Agensi:
 
-**Store:** https://www.agensi.io/creators/duylam
+**Store (affiliate link):** https://www.agensi.io/r/DUYLAM
 
 - **Security & Pre-Deploy:**
   - *SKILL.md Supply-Chain & Prompt-Injection Auditor* (`$15`) — full folder scan adding Python AST analysis (`eval`/`exec`/`shell=True`, outbound network imports), `.env`/SSH secret rules, and SHA-256 inventories
